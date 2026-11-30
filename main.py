@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 import folium
 from folium.plugins import MarkerCluster, Fullscreen, MiniMap
@@ -60,18 +61,16 @@ LON_MIN, LON_MAX = -74.76, -74.56
 CENTER = [(LAT_MIN + LAT_MAX) / 2, (LON_MIN + LON_MAX) / 2]
 
 # Adjust keys to match the actual values in your "Condition Category" column
-def condition_color(value):
-    """Match condition labels loosely: case-insensitive, trims whitespace."""
-    if pd.isna(value):
-        return "#757575"
-    v = str(value).strip().lower()
-    if v.startswith(("good", "g")):
-        return "#2e7d32"   # green
-    if v.startswith(("fair", "f")):
-        return "#f9a825"   # yellow
-    if v.startswith(("poor", "p")):
-        return "#c62828"   # red
-    return "#757575"       # unknown -> gray
+condition_colors = {
+    "GOOD": "#2e7d32",
+    "FAIR": "#f9a825",
+    "POOR": "#c62828"
+}
+
+def bridge_radius(adt):
+    if pd.isna(adt):
+        return 4
+    return max(4, min(18, np.sqrt(max(0, adt)) / 20))
 
 # ---- Helpers ----
 def filter_princeton(df):
@@ -80,12 +79,7 @@ def filter_princeton(df):
         & df["Longitude"].between(LON_MIN, LON_MAX)
     ].copy()
 
-def to_num(series):
-    """Strip commas/whitespace and convert to numbers; bad values become NaN."""
-    return pd.to_numeric(
-        series.astype(str).str.replace(",", "", regex=False).str.strip(),
-        errors="coerce",
-    )
+
 
 def fmt_num(x):
     return f"{x:,.0f}" if pd.notna(x) else "n/a"
@@ -114,13 +108,26 @@ def popup_html(title, fields):
 princeton_bridges = filter_princeton(bridges)
 princeton_traffic = filter_princeton(traffic)
 
-princeton_bridges["Average Daily Traffic Quantity"] = to_num(
-    princeton_bridges["Average Daily Traffic Quantity"]
-)
-princeton_traffic["Annual Average Daily Traffic"] = to_num(
+princeton_traffic["Year"] = pd.to_datetime(
+    princeton_traffic["Year"],
+    format="%m/%d/%Y",
+    errors="coerce"
+).dt.year
+
+
+princeton_traffic["Annual Average Daily Traffic"] = pd.to_numeric(
     princeton_traffic["Annual Average Daily Traffic"]
+    .astype(str)
+    .str.replace(",", "", regex=False),
+    errors="coerce"
 )
-princeton_traffic["Year"] = to_num(princeton_traffic["Year"])
+
+princeton_bridges["Average Daily Traffic Quantity"] = pd.to_numeric(
+    princeton_bridges["Average Daily Traffic Quantity"]
+    .astype(str)
+    .str.replace(",", "", regex=False),
+    errors="coerce"
+)
 
 print(f"Princeton bridges: {len(princeton_bridges)}")
 print(f"Princeton traffic records: {len(princeton_traffic)}")
@@ -149,22 +156,18 @@ traffic_layer = folium.FeatureGroup(name="Traffic stations", show=False)
 traffic_cluster = MarkerCluster().add_to(traffic_layer)
 
 # ---- Bridges: color by condition, size by traffic volume ----
-max_adt = princeton_bridges["Average Daily Traffic Quantity"].max()
-max_adt = max_adt if pd.notna(max_adt) and max_adt > 0 else 1
-
 for _, row in princeton_bridges.iterrows():
     condition = row["Condition Category"]
     adt = row["Average Daily Traffic Quantity"]
-    radius = 5 + 7 * (adt / max_adt) if pd.notna(adt) else 5
 
     folium.CircleMarker(
         location=[row["Latitude"], row["Longitude"]],
-        radius=radius,
+        radius=bridge_radius(adt),
         color="white",
         weight=1,
         fill=True,
-        fill_color=condition_color(condition),
-        fill_opacity=0.85,
+        fill_color=condition_colors.get(str(condition).strip().upper(), "#757575"),
+        fill_opacity=0.7,
         tooltip=f"Bridge {row['Bridge ID']} ({condition})",
         popup=popup_html(
             f"Bridge {row['Bridge ID']}",
@@ -217,5 +220,157 @@ Fullscreen().add_to(m)
 MiniMap(toggle_display=True, position="bottomright").add_to(m)
 folium.LayerControl(collapsed=False).add_to(m)
 
-m.save("princeton_traffic_map.html")
-print("Saved princeton_traffic_map.html")
+#m.save("princeton_traffic_map.html")
+#print("Saved princeton_traffic_map.html")
+
+
+print("BRIDGE ROUTE IDENTIFIERS")
+print(
+    princeton_bridges["Pontis Standard Route ID"]
+    .head(15).tolist()
+)
+
+print("\nTRAFFIC ROUTE IDENTIFIERS")
+print(
+    princeton_traffic["Standard Route Identifier"]
+    .head(15).tolist()
+)
+
+print("\nBRIDGE CONDITION CATEGORIES")
+print(
+    princeton_bridges["Condition Category"]
+    .value_counts(dropna=False)
+)
+
+print("\nTRAFFIC YEARS")
+print(princeton_traffic["Year"].value_counts())
+
+print("\nBRIDGE TRAFFIC YEARS")
+print(
+    princeton_bridges["Average Daily Traffic Year Number"]
+    .value_counts()
+)
+
+latest_traffic = (
+    princeton_traffic
+    .dropna(subset=["Year"])
+    .sort_values("Year", ascending=False)
+    .drop_duplicates(subset=["Station Number"])
+    .copy()
+)
+
+print("Unique traffic stations:", len(latest_traffic))
+
+
+print(princeton_traffic["Year"].value_counts())
+
+
+def euclidean_distance(lat1, lon1, lat2, lon2):
+
+    mean_lat = np.radians((lat1 + lat2) / 2)
+
+#converting to cordinates into kilometers
+    dy = (lat2 - lat1) * 111.195
+    dx = (lon2 - lon1) * 111.195 * np.cos(mean_lat)
+
+    return np.sqrt(dx**2 + dy**2)
+
+matches = []
+
+MAX_DISTANCE_KM = 1.0
+
+for _, bridge in princeton_bridges.iterrows():
+
+    route_id = bridge["Pontis Standard Route ID"]
+
+    # Find stations on the same road
+    candidates = latest_traffic[
+        latest_traffic["Standard Route Identifier"]
+        == route_id
+    ].copy()
+
+    if candidates.empty:
+        continue
+
+    # Calculate distance to each candidate
+    candidates["Distance_km"] = euclidean_distance(
+        bridge["Latitude"],
+        bridge["Longitude"],
+        candidates["Latitude"],
+        candidates["Longitude"]
+    )
+
+    candidates = candidates.dropna(subset=["Distance_km"])
+
+    if candidates.empty:
+        continue
+
+    # Select the closest traffic station
+    closest = candidates.loc[
+        candidates["Distance_km"].idxmin()
+    ]
+
+    # Reject stations that are too far away
+    if closest["Distance_km"] > MAX_DISTANCE_KM:
+        continue
+
+    matches.append({
+        "Bridge ID": bridge["Bridge ID"],
+        "Route ID": route_id,
+        "Condition": bridge["Condition Category"],
+        "Bridge ADT": bridge["Average Daily Traffic Quantity"],
+        "Bridge ADT Year": bridge["Average Daily Traffic Year Number"],
+        "Station Number": closest["Station Number"],
+        "Station AADT": closest["Annual Average Daily Traffic"],
+        "Station Year": closest["Year"],
+        "Distance_km": closest["Distance_km"],
+        "Latitude": bridge["Latitude"],
+        "Longitude": bridge["Longitude"]
+    })
+
+matched_df = pd.DataFrame(matches)
+
+print("Matched bridges:", len(matched_df))
+print("Total bridges:", len(princeton_bridges))
+print(matched_df.head())
+
+matched_df.to_csv(
+    "matched_bridges_traffic.csv",
+    index=False
+)
+
+poor_bridges = princeton_bridges[
+    princeton_bridges["Condition Category"] == "POOR"
+].copy()
+
+poor_bridges = poor_bridges.sort_values(
+    "Average Daily Traffic Quantity",
+    ascending=False
+)
+
+print(poor_bridges[[
+    "Bridge ID",
+    "Pontis Standard Route ID",
+    "Average Daily Traffic Quantity",
+    "Average Daily Traffic Year Number",
+    "Structure Built Year Number",
+    "Latitude",
+    "Longitude"
+]].to_string(index=False))
+
+
+import matplotlib.pyplot as plt
+
+plt.figure(figsize=(10, 5))
+
+plt.barh(
+    poor_bridges["Bridge ID"].astype(str),
+    poor_bridges["Average Daily Traffic Quantity"]
+)
+
+plt.gca().invert_yaxis()
+plt.xlabel("Average Daily Traffic")
+plt.ylabel("Bridge ID")
+plt.title("Traffic Volume on Poor-Condition Bridges")
+plt.tight_layout()
+plt.show()

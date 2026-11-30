@@ -1,0 +1,157 @@
+Time,Temperature,Temperature Unit,Precipitation Probability,Wind Speed,Wind Direction,Forecast
+2026-11-29T19:00:00-05:00,46,F,1,5 mph,SE,Mostly Cloudy
+2026-11-29T20:00:00-05:00,45,F,1,5 mph,SE,Mostly Cloudy
+2026-11-29T21:00:00-05:00,45,F,3,5 mph,SE,Mostly Cloudy
+2026-11-29T22:00:00-05:00,46,F,9,5 mph,SE,Mostly Cloudy
+2026-11-29T23:00:00-05:00,47,F,11,5 mph,S,Cloudy
+2026-11-30T00:00:00-05:00,47,F,19,10 mph,S,Slight Chance Light Rain
+2026-11-30T01:00:00-05:00,49,F,67,10 mph,S,Rain Likely
+2026-11-30T02:00:00-05:00,49,F,89,10 mph,S,Rain
+2026-11-30T03:00:00-05:00,49,F,100,10 mph,S,Rain
+2026-11-30T04:00:00-05:00,50,F,100,10 mph,S,Rain
+2026-11-30T05:00:00-05:00,51,F,100,10 mph,S,Rain
+2026-11-30T06:00:00-05:00,52,F,100,10 mph,S,Rain
+2026-11-30T07:00:00-05:00,52,F,61,10 mph,SW,Light Rain Likely
+2026-11-30T08:00:00-05:00,53,F,26,10 mph,SW,Chance Light Rain
+2026-11-30T09:00:00-05:00,55,F,8,10 mph,SW,Mostly Cloudy
+2026-11-30T10:00:00-05:00,58,F,3,15 mph,W,Mostly Cloudy
+2026-11-30T11:00:00-05:00,58,F,2,15 mph,W,Mostly Cloudy
+2026-11-30T12:00:00-05:00,58,F,1,20 mph,W,Partly Sunny
+2026-11-30T13:00:00-05:00,58,F,0,25 mph,W,Partly Sunny
+2026-11-30T14:00:00-05:00,56,F,0,25 mph,W,Partly Sunny
+2026-11-30T15:00:00-05:00,55,F,0,25 mph,NW,Partly Sunny
+2026-11-30T16:00:00-05:00,53,F,0,20 mph,NW,Mostly Sunny
+2026-11-30T17:00:00-05:00,51,F,0,20 mph,NW,Mostly Sunny
+2026-11-30T18:00:00-05:00,50,F,0,20 mph,NW,Mostly Clear
+2026-11-30T19:00:00-05:00,48,F,0,15 mph,NW,Mostly Clear
+2026-11-30T20:00:00-05:00,46,F,0,15 mph,NW,Mostly Clear
+2026-11-30T21:00:00-05:00,44,F,0,15 mph,NW,Mostly Clear
+2026-11-30T22:00:00-05:00,42,F,0,15 mph,W,Clear
+2026-11-30T23:00:00-05:00,41,F,0,15 mph,W,Clear
+2026-12-01T00:00:00-05:00,39,F,0,10 mph,W,Clear
+2026-12-01T01:00:00-05:00,38,F,0,10 mph,W,Clear
+2026-12-01T02:00:00-05:00,37,F,0,10 mph,NW,Clear
+2026-12-01T03:00:00-05:00,36,F,0,5 mph,NW,Clear
+2026-12-01T04:00:00-05:00,34,F,0,5 mph,NW,Clear
+2026-12-01T05:00:00-05:00,33,F,0,5 mph,NW,Clear
+2026-12-01T06:00:00-05:00,33,F,0,5 mph,NW,Sunny
+2026-12-01T07:00:00-05:00,32,F,0,5 mph,NW,Sunny
+2026-12-01T08:00:00-05:00,34,F,0,5 mph,NW,Sunny
+2026-12-01T09:00:00-05:00,38,F,0,5 mph,NW,Sunny
+2026-12-01T10:00:00-05:00,42,F,0,5 mph,NW,Sunny
+2026-12-01T11:00:00-05:00,44,F,0,5 mph,NW,Sunny
+2026-12-01T12:00:00-05:00,45,F,0,5 mph,NW,Sunny
+2026-12-01T13:00:00-05:00,45,F,0,5 mph,NW,Sunny
+2026-12-01T14:00:00-05:00,45,F,0,0 mph,,Sunny
+2026-12-01T15:00:00-05:00,44,F,0,0 mph,,Sunny
+2026-12-01T16:00:00-05:00,43,F,0,0 mph,,Sunny
+2026-12-01T17:00:00-05:00,42,F,0,0 mph,,Mostly Sunny
+2026-12-01T18:00:00-05:00,40,F,0,0 mph,,Partly Cloudy
+2026-12-01T19:00:00-05:00,38,F,0,0 mph,,Partly Cloudy
+2026-12-01T20:00:00-05:00,37,F,0,0 mph,,Partly Cloudy
+2026-12-01T21:00:00-05:00,36,F,0,0 mph,,Mostly Cloudy
+2026-12-01T22:00:00-05:00,35,F,0,0 mph,,Mostly Cloudy
+2026-12-01T23:00:00-05:00,34,F,0,0 mph,,Partly Cloudy
+2026-12-02T00:00:00-05:00,33,F,0,0 mph,,Partly Cloudy
+2026-12-02T01:00:00-05:00,32,F,0,0 mph,,Partly Cloudy
+2026-12-02T02:00:00-05:00,30,F,0,0 mph,,Partly Cloudy
+2026-12-02T03:00:00-05:00,29,F,0,0 mph,,Partly Cloudy
+2026-12-02T04:00:00-05:00,28,F,0,0 mph,,Partly Cloudy
+2026-12-02T05:00:00-05:00,27,F,0,0 mph,,Partly Cloudy
+2026-12-02T06:00:00-05:00,27,F,0,0 mph,,Mostly Sunny
+2026-12-02T07:00:00-05:00,29,F,0,0 mph,,Mostly Sunny
+2026-12-02T08:00:00-05:00,32,F,0,0 mph,,Mostly Sunny
+2026-12-02T09:00:00-05:00,37,F,0,0 mph,,Mostly Sunny
+2026-12-02T10:00:00-05:00,42,F,0,0 mph,,Sunny
+2026-12-02T11:00:00-05:00,45,F,0,0 mph,,Mostly Sunny
+2026-12-02T12:00:00-05:00,47,F,0,5 mph,SW,Mostly Sunny
+2026-12-02T13:00:00-05:00,48,F,0,5 mph,SW,Mostly Sunny
+2026-12-02T14:00:00-05:00,49,F,0,5 mph,SW,Sunny
+2026-12-02T15:00:00-05:00,48,F,0,0 mph,,Sunny
+2026-12-02T16:00:00-05:00,47,F,0,0 mph,,Sunny
+2026-12-02T17:00:00-05:00,45,F,0,0 mph,,Sunny
+2026-12-02T18:00:00-05:00,42,F,0,0 mph,,Mostly Clear
+2026-12-02T19:00:00-05:00,42,F,0,0 mph,,Mostly Clear
+2026-12-02T20:00:00-05:00,41,F,0,0 mph,,Mostly Clear
+2026-12-02T21:00:00-05:00,39,F,0,0 mph,,Mostly Clear
+2026-12-02T22:00:00-05:00,38,F,0,0 mph,,Mostly Clear
+2026-12-02T23:00:00-05:00,37,F,0,0 mph,,Mostly Clear
+2026-12-03T00:00:00-05:00,37,F,0,0 mph,,Mostly Clear
+2026-12-03T01:00:00-05:00,36,F,0,0 mph,,Partly Cloudy
+2026-12-03T02:00:00-05:00,35,F,0,0 mph,,Partly Cloudy
+2026-12-03T03:00:00-05:00,34,F,0,0 mph,,Partly Cloudy
+2026-12-03T04:00:00-05:00,33,F,0,0 mph,,Partly Cloudy
+2026-12-03T05:00:00-05:00,32,F,0,0 mph,,Partly Cloudy
+2026-12-03T06:00:00-05:00,33,F,0,0 mph,,Mostly Sunny
+2026-12-03T07:00:00-05:00,34,F,0,0 mph,,Mostly Sunny
+2026-12-03T08:00:00-05:00,37,F,0,0 mph,,Mostly Sunny
+2026-12-03T09:00:00-05:00,42,F,0,0 mph,,Mostly Sunny
+2026-12-03T10:00:00-05:00,46,F,0,0 mph,,Mostly Sunny
+2026-12-03T11:00:00-05:00,50,F,0,5 mph,SW,Mostly Sunny
+2026-12-03T12:00:00-05:00,53,F,0,5 mph,SW,Mostly Sunny
+2026-12-03T13:00:00-05:00,55,F,0,5 mph,SW,Mostly Sunny
+2026-12-03T14:00:00-05:00,56,F,0,5 mph,SW,Mostly Sunny
+2026-12-03T15:00:00-05:00,57,F,0,5 mph,SW,Mostly Sunny
+2026-12-03T16:00:00-05:00,56,F,0,5 mph,SW,Mostly Sunny
+2026-12-03T17:00:00-05:00,54,F,0,5 mph,SW,Mostly Sunny
+2026-12-03T18:00:00-05:00,52,F,0,0 mph,,Partly Cloudy
+2026-12-03T19:00:00-05:00,50,F,0,0 mph,,Partly Cloudy
+2026-12-03T20:00:00-05:00,48,F,0,0 mph,,Partly Cloudy
+2026-12-03T21:00:00-05:00,47,F,0,0 mph,,Partly Cloudy
+2026-12-03T22:00:00-05:00,46,F,0,0 mph,,Partly Cloudy
+2026-12-03T23:00:00-05:00,46,F,0,0 mph,,Partly Cloudy
+2026-12-04T00:00:00-05:00,45,F,0,0 mph,,Partly Cloudy
+2026-12-04T01:00:00-05:00,45,F,1,0 mph,,Mostly Cloudy
+2026-12-04T02:00:00-05:00,44,F,1,0 mph,,Mostly Cloudy
+2026-12-04T03:00:00-05:00,43,F,1,0 mph,,Mostly Cloudy
+2026-12-04T04:00:00-05:00,42,F,1,0 mph,,Mostly Cloudy
+2026-12-04T05:00:00-05:00,41,F,1,0 mph,,Mostly Cloudy
+2026-12-04T06:00:00-05:00,41,F,1,0 mph,,Partly Sunny
+2026-12-04T07:00:00-05:00,42,F,4,0 mph,,Partly Sunny
+2026-12-04T08:00:00-05:00,44,F,4,0 mph,,Partly Sunny
+2026-12-04T09:00:00-05:00,47,F,4,0 mph,,Partly Sunny
+2026-12-04T10:00:00-05:00,50,F,4,0 mph,,Partly Sunny
+2026-12-04T11:00:00-05:00,52,F,4,0 mph,,Partly Sunny
+2026-12-04T12:00:00-05:00,55,F,4,0 mph,,Partly Sunny
+2026-12-04T13:00:00-05:00,56,F,21,0 mph,,Slight Chance Light Rain
+2026-12-04T14:00:00-05:00,57,F,21,0 mph,,Slight Chance Light Rain
+2026-12-04T15:00:00-05:00,57,F,21,0 mph,,Slight Chance Light Rain
+2026-12-04T16:00:00-05:00,57,F,21,0 mph,,Slight Chance Light Rain
+2026-12-04T17:00:00-05:00,56,F,21,0 mph,,Slight Chance Light Rain
+2026-12-04T18:00:00-05:00,54,F,21,0 mph,,Slight Chance Light Rain
+2026-12-04T19:00:00-05:00,52,F,92,0 mph,,Light Rain
+2026-12-04T20:00:00-05:00,52,F,92,0 mph,,Light Rain
+2026-12-04T21:00:00-05:00,52,F,92,0 mph,,Light Rain
+2026-12-04T22:00:00-05:00,52,F,92,0 mph,,Light Rain
+2026-12-04T23:00:00-05:00,52,F,92,5 mph,SE,Light Rain
+2026-12-05T00:00:00-05:00,53,F,92,5 mph,S,Light Rain
+2026-12-05T01:00:00-05:00,53,F,86,5 mph,S,Light Rain
+2026-12-05T02:00:00-05:00,53,F,86,5 mph,S,Light Rain
+2026-12-05T03:00:00-05:00,52,F,86,5 mph,SW,Light Rain
+2026-12-05T04:00:00-05:00,52,F,86,5 mph,SW,Light Rain
+2026-12-05T05:00:00-05:00,52,F,86,5 mph,SW,Light Rain
+2026-12-05T06:00:00-05:00,51,F,86,5 mph,W,Light Rain
+2026-12-05T07:00:00-05:00,52,F,27,5 mph,W,Chance Light Rain
+2026-12-05T08:00:00-05:00,54,F,27,10 mph,W,Chance Light Rain
+2026-12-05T09:00:00-05:00,56,F,27,10 mph,W,Chance Light Rain
+2026-12-05T10:00:00-05:00,58,F,27,10 mph,W,Chance Light Rain
+2026-12-05T11:00:00-05:00,59,F,27,10 mph,W,Chance Light Rain
+2026-12-05T12:00:00-05:00,59,F,27,10 mph,W,Chance Light Rain
+2026-12-05T13:00:00-05:00,59,F,9,10 mph,W,Mostly Sunny
+2026-12-05T14:00:00-05:00,59,F,9,10 mph,W,Mostly Sunny
+2026-12-05T15:00:00-05:00,58,F,9,10 mph,NW,Mostly Sunny
+2026-12-05T16:00:00-05:00,57,F,9,10 mph,NW,Mostly Sunny
+2026-12-05T17:00:00-05:00,55,F,9,10 mph,NW,Mostly Sunny
+2026-12-05T18:00:00-05:00,52,F,9,10 mph,NW,Partly Cloudy
+2026-12-05T19:00:00-05:00,49,F,3,10 mph,NW,Partly Cloudy
+2026-12-05T20:00:00-05:00,47,F,3,10 mph,NW,Partly Cloudy
+2026-12-05T21:00:00-05:00,46,F,3,5 mph,NW,Partly Cloudy
+2026-12-05T22:00:00-05:00,45,F,3,5 mph,NW,Partly Cloudy
+2026-12-05T23:00:00-05:00,44,F,3,5 mph,NW,Partly Cloudy
+2026-12-06T00:00:00-05:00,43,F,3,5 mph,NW,Partly Cloudy
+2026-12-06T01:00:00-05:00,42,F,3,5 mph,NW,Mostly Clear
+2026-12-06T02:00:00-05:00,41,F,3,5 mph,NW,Mostly Clear
+2026-12-06T03:00:00-05:00,39,F,3,5 mph,NW,Mostly Clear
+2026-12-06T04:00:00-05:00,38,F,3,5 mph,NW,Mostly Clear
+2026-12-06T05:00:00-05:00,37,F,3,5 mph,NW,Mostly Clear
+2026-12-06T06:00:00-05:00,36,F,3,5 mph,NW,Sunny
