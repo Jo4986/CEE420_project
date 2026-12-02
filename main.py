@@ -374,3 +374,76 @@ plt.ylabel("Bridge ID")
 plt.title("Traffic Volume on Poor-Condition Bridges")
 plt.tight_layout()
 plt.show()
+
+from fetch_live_traffic import fetch_live_traffic
+
+live_results = []
+
+for _, bridge in princeton_bridges.head(5).iterrows():
+
+    try:
+        result = fetch_live_traffic(
+            bridge["Latitude"],
+            bridge["Longitude"]
+        )
+
+        result["Bridge ID"] = bridge["Bridge ID"]
+
+        live_results.append(result)
+
+    except Exception as e:
+        print(
+            f"Request failed for bridge {bridge['Bridge ID']}: "
+            f"{type(e).__name__}"
+        )
+
+live_traffic = pd.DataFrame(live_results)
+
+print(live_traffic.head())
+
+live_traffic.to_csv(
+    "princeton_live_traffic.csv",
+    index=False
+)
+
+
+import numpy as np
+
+live_traffic["Congestion Score"] = (
+    1 - live_traffic["Current Speed"]
+    / live_traffic["Free Flow Speed"].replace(0, np.nan)
+).clip(lower=0, upper=1) * 100
+
+live_traffic["Delay Minutes"] = (
+    live_traffic["Current Travel Time"]
+    - live_traffic["Free Flow Travel Time"]
+).clip(lower=0) / 60
+
+def congestion_level(score):
+    if pd.isna(score):
+        return "Unknown"
+
+    if score >= 50:
+        return "Heavy"
+
+    elif score >= 25:
+        return "Moderate"
+
+    else:
+        return "Light"
+
+
+live_traffic["Congestion Level"] = (
+live_traffic["Congestion Score"]
+.apply(congestion_level)
+)
+
+combined_df = princeton_bridges.merge(
+    live_traffic,
+    on="Bridge ID",
+    how="left",
+    suffixes=("", "_live"),
+    validate="one_to_one"
+)
+
+print(combined_df.head())
