@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_8e7c1eeb02abc9c16ec5bc9937b70ee9 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_8e7c1eeb02abc9c16ec5bc9937b70ee9" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_8e7c1eeb02abc9c16ec5bc9937b70ee9 = L.map(
+                "map_8e7c1eeb02abc9c16ec5bc9937b70ee9",
+                {
+                    center: [40.33, -74.64],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_f4f46a2b96a5468e59a45de03833d4cd = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_f4f46a2b96a5468e59a45de03833d4cd.addTo(map_8e7c1eeb02abc9c16ec5bc9937b70ee9);
+        
+    
+        function geo_json_afe7ab9aeb05e3b2574dac44da714bff_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "blue", "opacity": 0.8, "weight": 5};
+            }
+        }
+
+        function geo_json_afe7ab9aeb05e3b2574dac44da714bff_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_afe7ab9aeb05e3b2574dac44da714bff = L.geoJson(null, {
+                onEachFeature: geo_json_afe7ab9aeb05e3b2574dac44da714bff_onEachFeature,
+            
+                style: geo_json_afe7ab9aeb05e3b2574dac44da714bff_styler,
+            ...{
+}
+        });
+
+        function geo_json_afe7ab9aeb05e3b2574dac44da714bff_add (data) {
+            geo_json_afe7ab9aeb05e3b2574dac44da714bff
+                .addData(data);
+        }
+            geo_json_afe7ab9aeb05e3b2574dac44da714bff_add({"bbox": [-74.6561129, 40.3147084, -74.620099, 40.3411566], "features": [{"bbox": [-74.6561129, 40.3406729, -74.6557932, 40.340899], "geometry": {"coordinates": [[-74.6558376, 40.340691], [-74.6558079, 40.3407234], [-74.6557932, 40.3407614], [-74.6557953, 40.3408015], [-74.6558147, 40.3408395], [-74.6558409, 40.3408646], [-74.6558753, 40.340884], [-74.6559159, 40.3408959], [-74.6559599, 40.340899], [-74.6560072, 40.3408919], [-74.6560203, 40.3408865], [-74.6560501, 40.3408741], [-74.656084, 40.3408473], [-74.6561079, 40.3408086], [-74.6561129, 40.3407666], [-74.6560994, 40.3407264], [-74.6560697, 40.3406926], [-74.6560384, 40.3406729]], "type": "LineString"}, "id": "(2885338341, 3734723955, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.6560384, 40.3404383, -74.6558771, 40.3406729], "geometry": {"coordinates": [[-74.6560384, 40.3406729], [-74.6559866, 40.3406254], [-74.6559533, 40.3405725], [-74.6559205, 40.3405058], [-74.6558771, 40.3404383]], "type": "LineString"}, "id": "(3734723955, 2885338348, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.6558771, 40.3391994, -74.6554118, 40.3404383], "geometry": {"coordinates": [[-74.6558771, 40.3404383], [-74.6558518, 40.3402925], [-74.6557972, 40.3401291], [-74.6555478, 40.3395081], [-74.6554118, 40.3391994]], "type": "LineString"}, "id": "(2885338348, 2885338337, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.6554118, 40.3389606, -74.6553629, 40.3391994], "geometry": {"coordinates": [[-74.6554118, 40.3391994], [-74.6553997, 40.3391422], [-74.6553655, 40.3390139], [-74.6553629, 40.3389606]], "type": "LineString"}, "id": "(2885338337, 3734788121, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.6553913, 40.33886, -74.6553629, 40.3389606], "geometry": {"coordinates": [[-74.6553629, 40.3389606], [-74.655383, 40.3389292], [-74.6553913, 40.3388948], [-74.655387, 40.33886]], "type": "LineString"}, "id": "(3734788121, 3734788112, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.655387, 40.3387637, -74.6552566, 40.33886], "geometry": {"coordinates": [[-74.655387, 40.33886], [-74.6553696, 40.3388261], [-74.6553403, 40.3387973], [-74.6553016, 40.3387759], [-74.6552566, 40.3387637]], "type": "LineString"}, "id": "(3734788112, 14088112297, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.6552566, 40.3387613, -74.6550557, 40.3388956], "geometry": {"coordinates": [[-74.6552566, 40.3387637], [-74.6552279, 40.3387613], [-74.6551831, 40.338765], [-74.6551412, 40.3387776], [-74.6551052, 40.3387983], [-74.6550769, 40.3388268], [-74.65506, 40.33886], [-74.6550557, 40.3388956]], "type": "LineString"}, "id": "(14088112297, 3734788115, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.6550557, 40.3388956, -74.6548446, 40.3390722], "geometry": {"coordinates": [[-74.6550557, 40.3388956], [-74.6549192, 40.3390096], [-74.6548446, 40.3390722]], "type": "LineString"}, "id": "(3734788115, 4289175485, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.6548446, 40.3390722, -74.6498242, 40.3411566], "geometry": {"coordinates": [[-74.6548446, 40.3390722], [-74.6547492, 40.3391072], [-74.6546956, 40.339124], [-74.6542061, 40.3392678], [-74.6529283, 40.339639], [-74.6523592, 40.3397961], [-74.6513634, 40.3400885], [-74.6512602, 40.3401345], [-74.6511629, 40.340192], [-74.6510605, 40.3402845], [-74.6507027, 40.3406263], [-74.6505856, 40.3407334], [-74.6505025, 40.340792], [-74.6504049, 40.34085], [-74.6502453, 40.3409287], [-74.6499283, 40.341096], [-74.6498242, 40.3411566]], "type": "LineString"}, "id": "(4289175485, 11335673189, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.6498242, 40.336292, -74.6442387, 40.3411566], "geometry": {"coordinates": [[-74.6498242, 40.3411566], [-74.6497134, 40.3410441], [-74.6491965, 40.340534], [-74.6482343, 40.339569], [-74.647812, 40.3391492], [-74.6477621, 40.339107], [-74.6476388, 40.3389839], [-74.6475745, 40.3389243], [-74.647447, 40.338817], [-74.647432, 40.338805], [-74.64739, 40.338768], [-74.647288, 40.338682], [-74.6471787, 40.3385817], [-74.6442387, 40.336292]], "type": "LineString"}, "id": "(11335673189, 104017758, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.6442387, 40.3350315, -74.6426145, 40.336292], "geometry": {"coordinates": [[-74.6442387, 40.336292], [-74.6428002, 40.3351756], [-74.6426145, 40.3350315]], "type": "LineString"}, "id": "(104017758, 104017756, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.6426145, 40.3318268, -74.6385101, 40.3350315], "geometry": {"coordinates": [[-74.6426145, 40.3350315], [-74.6385101, 40.3318268]], "type": "LineString"}, "id": "(104017756, 103952795, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.6385101, 40.3315073, -74.6383498, 40.3318268], "geometry": {"coordinates": [[-74.6385101, 40.3318268], [-74.6384096, 40.3317071], [-74.638372, 40.3316089], [-74.6383498, 40.3315073]], "type": "LineString"}, "id": "(103952795, 299819462, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.6383498, 40.3313433, -74.638302, 40.3315073], "geometry": {"coordinates": [[-74.6383498, 40.3315073], [-74.638344, 40.3314509], [-74.6383378, 40.3314231], [-74.6383316, 40.3313952], [-74.638302, 40.3313433]], "type": "LineString"}, "id": "(299819462, 9735474183, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.638302, 40.3312597, -74.6381918, 40.3313433], "geometry": {"coordinates": [[-74.638302, 40.3313433], [-74.638254, 40.3312961], [-74.6381918, 40.3312597]], "type": "LineString"}, "id": "(9735474183, 9735474184, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.6381918, 40.3312285, -74.6379534, 40.3312597], "geometry": {"coordinates": [[-74.6381918, 40.3312597], [-74.6380934, 40.3312319], [-74.6380146, 40.3312285], [-74.6379534, 40.3312355]], "type": "LineString"}, "id": "(9735474184, 299819467, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.6379534, 40.3311524, -74.6376219, 40.3312355], "geometry": {"coordinates": [[-74.6379534, 40.3312355], [-74.6378624, 40.3312163], [-74.6377658, 40.3311877], [-74.6376219, 40.3311524]], "type": "LineString"}, "id": "(299819467, 103952826, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.6376219, 40.328665, -74.634391, 40.3311524], "geometry": {"coordinates": [[-74.6376219, 40.3311524], [-74.6375715, 40.3311153], [-74.637175, 40.330804], [-74.6361067, 40.3299773], [-74.6349112, 40.3290631], [-74.634391, 40.328665]], "type": "LineString"}, "id": "(103952826, 104017748, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.634391, 40.328266, -74.633872, 40.328665], "geometry": {"coordinates": [[-74.634391, 40.328665], [-74.633872, 40.328266]], "type": "LineString"}, "id": "(104017748, 104017744, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.633872, 40.327367, -74.632701, 40.328266], "geometry": {"coordinates": [[-74.633872, 40.328266], [-74.632701, 40.327367]], "type": "LineString"}, "id": "(104017744, 104017742, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.632701, 40.32666, -74.63178, 40.327367], "geometry": {"coordinates": [[-74.632701, 40.327367], [-74.63178, 40.32666]], "type": "LineString"}, "id": "(104017742, 104017740, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.63178, 40.325697, -74.630526, 40.32666], "geometry": {"coordinates": [[-74.63178, 40.32666], [-74.630526, 40.325697]], "type": "LineString"}, "id": "(104017740, 104017736, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.630526, 40.324801, -74.629365, 40.325697], "geometry": {"coordinates": [[-74.630526, 40.325697], [-74.6297646, 40.3251117], [-74.629365, 40.324801]], "type": "LineString"}, "id": "(104017736, 103982356, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.629365, 40.3211062, -74.6242368, 40.324801], "geometry": {"coordinates": [[-74.629365, 40.324801], [-74.6277023, 40.3235289], [-74.627593, 40.323445], [-74.6270948, 40.3230514], [-74.6267026, 40.3227599], [-74.6266691, 40.3227343], [-74.6265568, 40.3226484], [-74.6265003, 40.3226054], [-74.6258383, 40.3220947], [-74.6253581, 40.3217107], [-74.6251631, 40.321556], [-74.6249455, 40.3214012], [-74.6247, 40.3212685], [-74.6244812, 40.3211767], [-74.6242368, 40.3211062]], "type": "LineString"}, "id": "(103982356, 12044895845, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.6242368, 40.3209679, -74.623696, 40.3211062], "geometry": {"coordinates": [[-74.6242368, 40.3211062], [-74.6238808, 40.3210167], [-74.623696, 40.3209679]], "type": "LineString"}, "id": "(12044895845, 12044895844, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.623696, 40.3207739, -74.6233244, 40.3209679], "geometry": {"coordinates": [[-74.623696, 40.3209679], [-74.6234757, 40.320907], [-74.6233896, 40.3208456], [-74.6233244, 40.3207739]], "type": "LineString"}, "id": "(12044895844, 12044895828, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.6233244, 40.3207324, -74.6232851, 40.3207739], "geometry": {"coordinates": [[-74.6233244, 40.3207739], [-74.6232851, 40.3207324]], "type": "LineString"}, "id": "(12044895828, 12044895829, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.6232851, 40.3206863, -74.6230772, 40.3207324], "geometry": {"coordinates": [[-74.6232851, 40.3207324], [-74.6232404, 40.3207067], [-74.6231903, 40.3206913], [-74.6231325, 40.3206863], [-74.6230772, 40.3206932]], "type": "LineString"}, "id": "(12044895829, 12044895832, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.6230772, 40.3206932, -74.6230172, 40.3207155], "geometry": {"coordinates": [[-74.6230772, 40.3206932], [-74.6230172, 40.3207155]], "type": "LineString"}, "id": "(12044895832, 12044895833, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.6230172, 40.3206155, -74.6225161, 40.3207169], "geometry": {"coordinates": [[-74.6230172, 40.3207155], [-74.6228939, 40.3207169], [-74.6228132, 40.3207017], [-74.6227342, 40.3206854], [-74.6225161, 40.3206155]], "type": "LineString"}, "id": "(12044895833, 12044895855, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.6225161, 40.3202354, -74.6220186, 40.3206155], "geometry": {"coordinates": [[-74.6225161, 40.3206155], [-74.6223655, 40.3205257], [-74.6221549, 40.3203575], [-74.6220186, 40.3202354]], "type": "LineString"}, "id": "(12044895855, 104107904, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.6220186, 40.317404, -74.620099, 40.3202354], "geometry": {"coordinates": [[-74.6220186, 40.3202354], [-74.621936, 40.320157], [-74.6208317, 40.3188765], [-74.620606, 40.3186098], [-74.6204735, 40.3184352], [-74.6204129, 40.3183476], [-74.6203511, 40.3182528], [-74.6202931, 40.3181418], [-74.6202626, 40.3180693], [-74.620175, 40.317839], [-74.620127, 40.317648], [-74.6201103, 40.3175316], [-74.620105, 40.317495], [-74.6201043, 40.3174842], [-74.620099, 40.317404]], "type": "LineString"}, "id": "(104107904, 104016724, 0)", "properties": {}, "type": "Feature"}, {"bbox": [-74.6239019, 40.3147084, -74.620099, 40.317404], "geometry": {"coordinates": [[-74.620099, 40.317404], [-74.6202128, 40.3174005], [-74.6203817, 40.3173952], [-74.6204379, 40.3173925], [-74.6204975, 40.3173896], [-74.6206155, 40.3173812], [-74.6207608, 40.3173673], [-74.620892, 40.3173479], [-74.6209617, 40.3173324], [-74.6210323, 40.317312], [-74.6211182, 40.3172806], [-74.621207, 40.3172362], [-74.6212718, 40.3171944], [-74.6216887, 40.3168558], [-74.6218015, 40.3167642], [-74.621859, 40.3167182], [-74.6225462, 40.3161683], [-74.6227286, 40.3160223], [-74.6228361, 40.3159362], [-74.6228849, 40.3158912], [-74.6229125, 40.3158595], [-74.6229317, 40.3158329], [-74.6229585, 40.3157935], [-74.6229804, 40.3157553], [-74.6229962, 40.315727], [-74.6230086, 40.3157016], [-74.6230194, 40.3156727], [-74.6230278, 40.3156438], [-74.6230391, 40.3155872], [-74.6230465, 40.3155325], [-74.6230522, 40.315465], [-74.6230543, 40.3153759], [-74.6230644, 40.3149512], [-74.6230754, 40.3149068], [-74.6230833, 40.3148802], [-74.6230959, 40.3148539], [-74.6231138, 40.3148284], [-74.6231344, 40.3148053], [-74.623159, 40.3147863], [-74.6231824, 40.3147694], [-74.6232149, 40.3147512], [-74.6232468, 40.3147349], [-74.6232795, 40.3147241], [-74.623311, 40.3147152], [-74.6233511, 40.3147103], [-74.6234026, 40.3147084], [-74.623472, 40.3147142], [-74.6238268, 40.3147631], [-74.6239019, 40.3147735]], "type": "LineString"}, "id": "(104016724, 104094827, 0)", "properties": {}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_afe7ab9aeb05e3b2574dac44da714bff.addTo(map_8e7c1eeb02abc9c16ec5bc9937b70ee9);
+        
+    
+            var marker_dab8959294055ce50e6df327291d6ffa = L.marker(
+                [40.3431, -74.6551],
+                {
+}
+            ).addTo(map_8e7c1eeb02abc9c16ec5bc9937b70ee9);
+        
+    
+            var icon_77acca381105936efb90e443d851c910 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4360a0bc695493c0192da7506fb16054 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_15e8bdf9b85b6dff9f59727ddc4edeed = $(`<div id="html_15e8bdf9b85b6dff9f59727ddc4edeed" style="width: 100.0%; height: 100.0%;">Princeton University</div>`)[0];
+                popup_4360a0bc695493c0192da7506fb16054.setContent(html_15e8bdf9b85b6dff9f59727ddc4edeed);
+            
+        
+
+        marker_dab8959294055ce50e6df327291d6ffa.bindPopup(popup_4360a0bc695493c0192da7506fb16054)
+        ;
+
+        
+    
+    
+                marker_dab8959294055ce50e6df327291d6ffa.setIcon(icon_77acca381105936efb90e443d851c910);
+            
+    
+            var marker_4f6c3dc4536d10f911085befae01cd60 = L.marker(
+                [40.3163, -74.6237],
+                {
+}
+            ).addTo(map_8e7c1eeb02abc9c16ec5bc9937b70ee9);
+        
+    
+            var icon_01f9ac6469bf0ec41d413096b8989b27 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_30b3c9f0c7ed07ebe71b84cb140df3c6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_153bdc1bb6293964ade9788e365363d7 = $(`<div id="html_153bdc1bb6293964ade9788e365363d7" style="width: 100.0%; height: 100.0%;">Princeton Junction Station</div>`)[0];
+                popup_30b3c9f0c7ed07ebe71b84cb140df3c6.setContent(html_153bdc1bb6293964ade9788e365363d7);
+            
+        
+
+        marker_4f6c3dc4536d10f911085befae01cd60.bindPopup(popup_30b3c9f0c7ed07ebe71b84cb140df3c6)
+        ;
+
+        
+    
+    
+                marker_4f6c3dc4536d10f911085befae01cd60.setIcon(icon_01f9ac6469bf0ec41d413096b8989b27);
+            
+    
+            var layer_control_656d4b68b97d2e9495601ed1b3822433_layers = {
+                base_layers : {
+                    "Street Map" : tile_layer_f4f46a2b96a5468e59a45de03833d4cd,
+                },
+                overlays :  {
+                    "Baseline Route" : geo_json_afe7ab9aeb05e3b2574dac44da714bff,
+                },
+            };
+            let layer_control_656d4b68b97d2e9495601ed1b3822433 = L.control.layers(
+                layer_control_656d4b68b97d2e9495601ed1b3822433_layers.base_layers,
+                layer_control_656d4b68b97d2e9495601ed1b3822433_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_8e7c1eeb02abc9c16ec5bc9937b70ee9);
+
+        
+</script>
+</html>
