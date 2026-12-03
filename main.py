@@ -447,3 +447,8 @@ combined_df = princeton_bridges.merge(
 )
 
 print(combined_df.head())
+
+princeton_bridges.to_csv(
+    "princeton_bridges.csv",
+    index=False
+)
