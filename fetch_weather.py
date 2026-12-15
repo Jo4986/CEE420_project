@@ -1,3 +1,4 @@
+#This code fetches weather information
 import requests
 import pandas as pd
 

@@ -1,4 +1,5 @@
-
+# The code below is the primarly/main code in regard to final dynamic and static route reconmendations
+# The output is the html file: dynamic_route_comparison.html
 import osmnx as ox
 import networkx as nx
 import pandas as pd

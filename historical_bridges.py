@@ -1,3 +1,5 @@
+#This code fetches and reads information regarding bridges on NJ then filters to Mercer County
+
 import requests
 import pandas as pd
 from pathlib import Path

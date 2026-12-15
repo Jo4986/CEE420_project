@@ -1,3 +1,4 @@
+# This code gets traffic counts and filters to Mercer County
 import requests
 import pandas as pd
 from pathlib import Path

@@ -1,3 +1,5 @@
+# base structure used to visual bridges of inspection alongside their infomration
+#also matches and maps traffic stations alongside bridges, allowing us to view congestion levels
 import numpy as np
 import pandas as pd
 import folium
